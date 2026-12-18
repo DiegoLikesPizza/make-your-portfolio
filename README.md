@@ -91,7 +91,7 @@ else rewrites to `/site/[host]`.
 
 ### Deployed at make-your-portfolio.lfdiego.xyz
 
-Running on the Hetzner box at `5.75.165.180`, which already hosts lfdiego.xyz, n8n and
+Running on the Oracle Cloud box (ARM64, Frankfurt) at `130.61.85.56` (moved from Hetzner on 2026-12-18), which also hosts lfdiego.xyz and
 newqolhub behind **nginx + certbot + pm2 + Postgres 16**. The deployment follows that existing
 pattern rather than the Caddy setup originally planned — installing Caddy would have fought nginx
 for ports 80/443 and could have taken three live sites down.
@@ -142,10 +142,10 @@ One-time setup:
 
    | Secret | Value |
    |---|---|
-   | `DEPLOY_HOST` | `5.75.165.180` |
+   | `DEPLOY_HOST` | `130.61.85.56` |
    | `DEPLOY_USER` | the user from step 2 |
    | `DEPLOY_SSH_KEY` | the contents of the **private** key file `make-your-portfolio-deploy` |
-   | `DEPLOY_KNOWN_HOSTS` | the output of `ssh-keyscan -t ed25519 5.75.165.180` — check its fingerprint against `ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub` run on the box |
+   | `DEPLOY_KNOWN_HOSTS` | the output of `ssh-keyscan -t ed25519 130.61.85.56` — check its fingerprint against `ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub` run on the box |
 
 4. Delete the private key file from your machine, then run *Deploy* once from the Actions tab.
 
